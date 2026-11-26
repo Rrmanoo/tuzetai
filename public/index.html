@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="kk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17232e">
+  <title>TUZETAI — Мәтін редакторы</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#workspace">Жұмыс аймағына өту</a>
+  <div class="layout">
+    <aside class="rail">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">Т</span><span>TUZETAI</span></div>
+      <div class="rail-heading"><h2>Құжаттар</h2><span id="total"></span></div>
+      <div class="filters" role="group" aria-label="Құжат сүзгілері">
+        <button type="button" data-filter="all" aria-pressed="true">Барлығы</button>
+        <button type="button" data-filter="open" aria-pressed="false">Кезекте</button>
+        <button type="button" data-filter="done" aria-pressed="false">Дайын</button>
+      </div>
+      <nav aria-label="Құжаттар тізімі" id="queue"></nav>
+      <div class="rail-actions">
+        <button id="import" type="button">JSON импорттау</button>
+        <input id="file" type="file" accept=".json,application/json" hidden>
+        <a href="/api/export" download>Нәтижені жүктеу</a>
+      </div>
+    </aside>
+    <main id="workspace">
+      <header class="topline">
+        <span>Редактордың жұмыс аймағы</span>
+        <button id="refresh" type="button">Жаңарту</button>
+      </header>
+      <div class="page">
+        <div class="empty" id="empty" hidden><h1>Құжат жоқ</h1><p>Бастау үшін JSON файлын импорттаңыз.</p></div>
+        <article id="document" hidden>
+          <div class="document-heading">
+            <div><p id="category" class="category"></p><h1 id="title"></h1></div>
+            <span class="state" id="state"></span>
+          </div>
+          <div id="source" class="source"></div>
+          <div class="snapshot" aria-label="Өзгерістер саны">
+            <div><span class="dot deleted"></span><span>Өшірілген сөз</span><strong id="removed">0</strong></div>
+            <div><span class="dot automatic"></span><span>Ұсыныс қосқан</span><strong id="ai-added">0</strong></div>
+            <div><span class="dot human"></span><span>Редактор қосқан</span><strong id="user-added">0</strong></div>
+          </div>
+          <div class="pane-grid">
+            <section class="pane">
+              <h2>Түпнұсқа</h2>
+              <div class="comparison" id="before"></div>
+            </section>
+            <section class="pane">
+              <h2>Түзетілген мәтін</h2>
+              <div class="comparison" id="after"></div>
+            </section>
+          </div>
+          <section class="editor" id="editor" hidden>
+            <h2>Мәтін мен метадерек</h2>
+            <label for="edit-text">Соңғы мәтін</label>
+            <textarea id="edit-text" maxlength="16000" rows="5"></textarea>
+            <div class="field-grid">
+              <div><label for="edit-title">Атауы</label><input id="edit-title" maxlength="200"></div>
+              <div><label for="edit-category">Санаты</label><input id="edit-category" maxlength="100"></div>
+            </div>
+            <label for="edit-notes">Ескертпе</label>
+            <textarea id="edit-notes" maxlength="3000" rows="2"></textarea>
+          </section>
+          <section class="actions" aria-label="Құжат әрекеттері">
+            <button id="claim" class="primary" type="button">Тексеруді бастау</button>
+            <button id="skip" type="button" hidden>Кейінге қалдыру</button>
+            <button id="auto" type="button" hidden>Автоматты қабылдау</button>
+            <button id="draft" type="button" hidden>Нобайды сақтау</button>
+            <button id="approve" class="primary" type="button" hidden>Тексеруді аяқтау</button>
+          </section>
+        </article>
+        <p class="feedback" id="feedback" role="status" aria-live="polite"></p>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
